@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 20px;border-bottom:1px solid #263149}
+h1{margin:0;color:#65d9ff;font-size:28px}
+header p{color:#9aabc4;margin-bottom:0}
+main{max-width:750px;margin:50px auto;padding:20px}
+.panel{background:#111b2d;border:1px solid #293c5c;border-radius:18px;padding:25px}
+h2{color:#65d9ff}
+input{width:100%;padding:16px;border-radius:10px;border:1px solid #40516d;background:#080d19;color:white;font-size:16px;margin:15px 0}
+button{padding:15px 22px;background:#087fae;color:white;border:0;border-radius:10px;font-size:16px;font-weight:bold}
+#result{margin-top:22px;line-height:1.6;color:#c5d8ef}
+footer{text-align:center;color:#71829d;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>NEXUS AI</h1>
+<p>Universal Autonomous Intelligence Platform</p>
+</header>
+<main>
+<div class="panel">
+<h2>Yapay zekâ merkezine hoş geldin.</h2>
+<p>NEXUS AI ile işlerini, araştırmalarını ve operasyonlarını tek merkezden yönet.</p>
+<input id="task" placeholder="NEXUS AI'a ne yapmak istediğini yaz...">
+<button onclick="runTask()">Gönder</button>
+<div id="result"></div>
+</div>
+</main>
+<footer>NEXUS AI · İlk prototip</footer>
+<script>
+function runTask(){
+const task=document.getElementById("task").value.trim();
+const result=document.getElementById("result");
+if(!task){result.textContent="Lütfen önce bir görev yaz.";return;}
+result.textContent="Görev alındı: "+task+" — Yapay zekâ bağlantısı henüz kurulmadı. Bu ilk sürüm arayüz prototipidir.";
+}
+</script>
+</body>
+</html>
