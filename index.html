@@ -55,7 +55,9 @@ const response=await fetch(
 {
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({task:task})
+const conversationId = localStorage.getItem("nexusConversationId") || crypto.randomUUID();
+localStorage.setItem("nexusConversationId", conversationId);
+body:JSON.stringify({task:task, conversationId:conversationId})
 }
 );
 
