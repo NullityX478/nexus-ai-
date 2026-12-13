@@ -48,15 +48,15 @@ return;
 
 button.disabled=true;
 result.textContent="NEXUS AI düşünüyor...";
-
 try{
+const conversationId = localStorage.getItem("nexusConversationId") || crypto.randomUUID();
+localStorage.setItem("nexusConversationId", conversationId);
 const response=await fetch(
 "https://nexus-ai-api.yildiranatilla3.workers.dev",
 {
 method:"POST",
 headers:{"Content-Type":"application/json"},
-const conversationId = localStorage.getItem("nexusConversationId") || crypto.randomUUID();
-localStorage.setItem("nexusConversationId", conversationId);
+
 body:JSON.stringify({task:task, conversationId:conversationId})
 }
 );
